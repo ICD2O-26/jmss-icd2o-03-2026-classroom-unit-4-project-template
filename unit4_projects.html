@@ -304,36 +304,23 @@
 <body>
 
 <header>
-  <span class="header-emoji">💻</span>
-  <h1>ICD2O-3 · Unit 4 Projects</h1>
+<h1>ICD2O-3 · Unit 4 Projects</h1>
   <p class="subtitle">Emerging Technologies — Student Showcase</p>
   <p class="tagline">Click any topic to visit the live student website</p>
 </header>
-
-<div class="stats-bar">
-  <div class="stat"><span class="stat-num">25</span><span class="stat-label">Students</span></div>
-  <div class="stat"><span class="stat-num">23</span><span class="stat-label">Unique Topics</span></div>
-  <div class="stat"><span class="stat-num">∞</span><span class="stat-label">Curiosity</span></div>
-</div>
-
-<div class="search-wrap">
-  <input type="text" id="search" placeholder="Search by name or topic…" autocomplete="off"/>
-</div>
 
 <div class="table-wrap">
   <table id="student-table">
     <thead>
       <tr>
-        <th>#</th>
         <th>Student</th>
         <th>Topic</th>
-        <th>Category</th>
       </tr>
     </thead>
     <tbody id="table-body">
     </tbody>
   </table>
-  <div id="no-results">🔍 No students match your search.</div>
+
 </div>
 
 <footer>ICD2O-3 &nbsp;·&nbsp; Unit 4: Emerging Technologies &nbsp;·&nbsp; 2025–2026</footer>
@@ -391,25 +378,13 @@
     const tr = document.createElement('tr');
     tr.dataset.search = `${s.first} ${s.last} ${s.topic} ${s.cat}`.toLowerCase();
     tr.innerHTML = `
-      <td><span class="num-badge" style="background:${color}">${i + 1}</span></td>
       <td><span class="student-name">${s.first} ${s.last}</span></td>
       <td><a class="topic-link" href="${s.url}" target="_blank" rel="noopener">${s.topic}</a></td>
-      <td><span class="tag" style="background:${cat.bg};color:${cat.text}">${s.cat}</span></td>
     `;
     tbody.appendChild(tr);
   });
 
-  // Search
-  document.getElementById('search').addEventListener('input', function () {
-    const q = this.value.toLowerCase().trim();
-    let visible = 0;
-    document.querySelectorAll('#table-body tr').forEach(tr => {
-      const match = !q || tr.dataset.search.includes(q);
-      tr.classList.toggle('hidden', !match);
-      if (match) visible++;
-    });
-    document.getElementById('no-results').style.display = visible === 0 ? 'block' : 'none';
-  });
+  // (search removed)
 </script>
 </body>
 </html>
